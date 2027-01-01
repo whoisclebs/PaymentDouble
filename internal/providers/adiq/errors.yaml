@@ -1,0 +1,73 @@
+provider: adiq
+api_version: v1
+
+default_decline:
+  code: "U"
+  message: "Não foi possível autenticar"
+  http_status: 400
+  provider_status: "Denied"
+  extra:
+    is_array_host: true
+
+success:
+  authorized:
+    code: "0"
+    message: "Sucesso"
+    http_status: 200
+    provider_status: "Authorized"
+  captured:
+    code: "0"
+    message: "Sucesso"
+    http_status: 200
+    provider_status: "Captured"
+
+scenarios:
+  ScenarioTimeoutAuth:
+    code: ""
+    message: ""
+    http_status: 504
+    provider_status: "Timeout"
+    extra:
+      is_504: true
+  ScenarioTimeoutCapture:
+    code: ""
+    message: ""
+    http_status: 504
+    provider_status: "Timeout"
+    extra:
+      is_504: true
+  ScenarioNotFound:
+    code: "05"
+    message: "Transaction not found"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      is_array_host: true
+  ScenarioCancelFailed:
+    code: "12"
+    message: "Falha do emissor ao tentar cancelar"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      is_array_host: true
+  ScenarioInsufficientFunds:
+    code: "51"
+    message: "Saldo insuficiente"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      is_array_host: true
+  ScenarioExpiredCard:
+    code: "54"
+    message: "Cartão Vencido"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      is_array_host: true
+  ScenarioNotPermitted:
+    code: "57"
+    message: "Transação não permitida"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      is_array_host: true

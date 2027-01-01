@@ -1,42 +1,60 @@
 package main
 
 import (
+	"context"
+	"flag"
 	"log"
+	"os"
+	"os/signal"
+	"strconv"
+	"syscall"
 
-	"github.com/gofiber/fiber/v2"
-	"github.com/gofiber/fiber/v2/middleware/logger"
-	"github.com/gofiber/fiber/v2/middleware/recover"
-
-	"gateway-emulator/internal/core/storage"
-	"gateway-emulator/internal/gateways/adiq"
-	"gateway-emulator/internal/gateways/cielo"
-	"gateway-emulator/internal/gateways/pagbank"
-	"gateway-emulator/internal/gateways/rede"
+	"gateway-emulator/internal/app"
 )
 
 func main() {
-	app := fiber.New(fiber.Config{
-		DisableStartupMessage: true,
-		AppName:               "Gateway Emulator Sandbox",
+	portDefault := envInt("PORT", 8080)
+	storageDefault := envString("STORAGE", "sqlite")
+	dsnDefault := envString("DB_DSN", "gateway_emu.db")
+
+	port := flag.Int("port", portDefault, "HTTP server port")
+	storageBackend := flag.String("storage", storageDefault, "Storage backend: sqlite or memory")
+	dsn := flag.String("dsn", dsnDefault, "SQLite database path")
+	docsDir := flag.String("docs", "./docs/build", "Optional static documentation directory")
+	flag.Parse()
+
+	application, err := app.New(app.Config{
+		Port:          *port,
+		Storage:       *storageBackend,
+		DSN:           *dsn,
+		DocsDir:       *docsDir,
+		DisableBanner: true,
+		EnableLogs:    true,
 	})
+	if err != nil {
+		log.Fatalf("failed to initialize PaymentDouble: %v", err)
+	}
 
-	app.Use(logger.New(logger.Config{
-		Format: "[${time}] ${status} - ${latency} ${method} ${path}\n",
-	}))
-	app.Use(recover.New())
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
 
-	db := storage.NewDBStorage("gateway_emu.db")
+	if err := application.ListenAndServe(ctx); err != nil {
+		log.Fatalf("server exited with error: %v", err)
+	}
+}
 
-	apiGroup := app.Group("/api")
+func envString(key, fallback string) string {
+	if v := os.Getenv(key); v != "" {
+		return v
+	}
+	return fallback
+}
 
-	rede.RegisterRoutes(apiGroup, db)
-	adiq.RegisterRoutes(apiGroup, db)
-	cielo.RegisterRoutes(apiGroup, db)
-	pagbank.RegisterRoutes(apiGroup, db)
-
-	// Serves Docusaurus statically
-	app.Static("/docs", "./docs/build")
-
-	log.Println("Gateway Emulator API is fully operational on port 8080")
-	log.Fatal(app.Listen(":8080"))
+func envInt(key string, fallback int) int {
+	if v := os.Getenv(key); v != "" {
+		if n, err := strconv.Atoi(v); err == nil {
+			return n
+		}
+	}
+	return fallback
 }

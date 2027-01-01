@@ -1,2 +1,0 @@
-cmd\gateway-emulator-api\main.go:10:2: package gateway-emulator-api/internal/handlers is not in std (C:\Program Files\Go\src\gateway-emulator-api\internal\handlers)
-cmd\gateway-emulator-api\main.go:11:2: package gateway-emulator-api/internal/storage is not in std (C:\Program Files\Go\src\gateway-emulator-api\internal\storage)
