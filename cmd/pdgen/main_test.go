@@ -7,7 +7,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 func TestPdgenCreatesValidGoAndGSM(t *testing.T) {

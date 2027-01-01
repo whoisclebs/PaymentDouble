@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"strings"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 // RuleMatcher matches and optionally consumes dynamic chaos rules from storage.

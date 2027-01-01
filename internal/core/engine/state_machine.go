@@ -1,7 +1,7 @@
 package engine
 
 import (
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 // CanCapture validates a capture transition against the canonical payment state machine.

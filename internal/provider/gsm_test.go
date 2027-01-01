@@ -3,7 +3,7 @@ package provider
 import (
 	"testing"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 func TestGSMResolution(t *testing.T) {

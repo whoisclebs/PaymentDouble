@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 type fakeMatcher struct {

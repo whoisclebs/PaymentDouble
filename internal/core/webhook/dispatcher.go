@@ -15,8 +15,8 @@ import (
 
 	"github.com/google/uuid"
 
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
 )
 
 // FormatFunc formats a canonical WebhookEvent into a provider-specific JSON payload.

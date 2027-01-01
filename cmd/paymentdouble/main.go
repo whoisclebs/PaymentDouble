@@ -9,13 +9,13 @@ import (
 	"strconv"
 	"syscall"
 
-	"gateway-emulator/internal/app"
+	"github.com/whoisclebs/PaymentDouble/internal/app"
 )
 
 func main() {
 	portDefault := envInt("PORT", 8080)
 	storageDefault := envString("STORAGE", "sqlite")
-	dsnDefault := envString("DB_DSN", "gateway_emu.db")
+	dsnDefault := envString("DB_DSN", "paymentdouble.db")
 
 	port := flag.Int("port", portDefault, "HTTP server port")
 	storageBackend := flag.String("storage", storageDefault, "Storage backend: sqlite or memory")

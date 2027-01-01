@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
 )
 
 func newTestEngine(t *testing.T) *Engine {

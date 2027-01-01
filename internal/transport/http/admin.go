@@ -9,11 +9,11 @@ import (
 	"github.com/go-golpher/golpher"
 	"github.com/google/uuid"
 
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/storage"
-	"gateway-emulator/internal/core/webhook"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/webhook"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 func registerAdminRoutes(app *golpher.App, reg *provider.Registry, store storage.Store, webhooks *webhook.Dispatcher) {
