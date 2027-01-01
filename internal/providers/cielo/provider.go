@@ -5,8 +5,8 @@ import (
 	"errors"
 	"net/http"
 
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 //go:embed errors.yaml

@@ -3,7 +3,7 @@ package chaos
 import (
 	"time"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 // ActionType describes physical HTTP/transport chaos independent of any framework.

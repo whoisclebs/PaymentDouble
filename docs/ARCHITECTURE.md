@@ -36,7 +36,7 @@ HTTP Request (e.g. POST /api/rede/v2/transactions)
 
 | Path | Responsibility |
 | --- | --- |
-| `cmd/gateway-emulator-api` | Binary entrypoint parsing flags/env (`-port`, `-storage`, `-dsn`, `-docs`) with graceful shutdown. |
+| `cmd/paymentdouble` | Binary entrypoint parsing flags/env (`-port`, `-storage`, `-dsn`, `-docs`) with graceful shutdown. |
 | `cmd/pdgen` | CLI scaffolder generating `errors.yaml`, `models.go`, `codec.go`, and `provider.go` for new adapters. |
 | `internal/app` | Composition root wiring storage, provider registry, chaos engine, webhook dispatcher, core engine, and Golpher server. |
 | `internal/core/domain` | Framework-agnostic domain models (`Payment`, `Charge`, `Refund`, `Token`, `CardToken`, webhooks), `Scenario` enum, `DomainError`, `ProviderPolicy`, and `RunID` helpers. |

@@ -10,11 +10,11 @@ import (
 	"github.com/go-golpher/golpher"
 	"github.com/google/uuid"
 
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/engine"
-	"gateway-emulator/internal/core/storage"
-	"gateway-emulator/internal/core/webhook"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/engine"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/webhook"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 type ServerConfig struct {

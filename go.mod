@@ -1,4 +1,4 @@
-module gateway-emulator
+module github.com/whoisclebs/PaymentDouble
 
 go 1.23.6
 

@@ -7,10 +7,10 @@ import (
 
 	"github.com/google/uuid"
 
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/storage"
-	"gateway-emulator/internal/core/webhook"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/webhook"
 )
 
 // Engine orchestrates canonical payment flows across all providers.

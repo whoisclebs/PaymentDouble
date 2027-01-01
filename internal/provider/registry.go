@@ -6,7 +6,7 @@ import (
 	"strings"
 	"sync"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 // ProviderInfo summarizes a registered provider for the /_admin/providers compatibility matrix.

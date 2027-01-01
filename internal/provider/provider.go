@@ -6,7 +6,7 @@ import (
 	"net/url"
 	"strings"
 
-	"gateway-emulator/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
 )
 
 // Capability declares what flows a provider implements (inspired by Hyperswitch ConnectorV2 traits).

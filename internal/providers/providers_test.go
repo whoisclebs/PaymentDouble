@@ -14,10 +14,10 @@ import (
 	"testing"
 	"time"
 
-	"gateway-emulator/internal/app"
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/webhook"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/app"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/webhook"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 func startTestServer(t *testing.T, storageBackend string) (*app.App, *httptest.Server) {

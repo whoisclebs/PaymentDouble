@@ -9,10 +9,10 @@ import (
 
 	"github.com/go-golpher/golpher"
 
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/engine"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/engine"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 type ctxKey string

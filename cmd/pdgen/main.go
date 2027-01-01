@@ -149,8 +149,8 @@ const codecTemplate = `package {{.ID}}
 import (
 	"net/http"
 
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 func (p *Provider) DecodeAuthorize(req *provider.WireRequest) (*domain.AuthorizeInput, error) {
@@ -200,8 +200,8 @@ import (
 	"errors"
 	"net/http"
 
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
 )
 
 //go:embed errors.yaml

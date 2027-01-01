@@ -31,7 +31,7 @@
 With Go 1.23.6 or later installed, start the server from the repository root:
 
 ```sh
-go run ./cmd/gateway-emulator-api
+go run ./cmd/paymentdouble
 ```
 
 ### Runtime flags and environment variables
@@ -40,7 +40,7 @@ go run ./cmd/gateway-emulator-api
 | --- | --- | --- | --- |
 | `-port` | `PORT` | `8080` | HTTP listen port. |
 | `-storage` | `STORAGE` | `sqlite` | Storage backend: `sqlite` or `memory`. |
-| `-dsn` | `DB_DSN` | `gateway_emu.db` | SQLite database file path. |
+| `-dsn` | `DB_DSN` | `paymentdouble.db` | SQLite database file path. |
 | `-docs` | — | `./docs/build` | Optional static documentation directory served under `/docs`. |
 
 Check server health and inspect the live provider capability matrix:

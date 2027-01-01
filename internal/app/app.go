@@ -10,23 +10,23 @@ import (
 
 	"github.com/go-golpher/golpher"
 
-	"gateway-emulator/internal/core/chaos"
-	"gateway-emulator/internal/core/domain"
-	"gateway-emulator/internal/core/engine"
-	"gateway-emulator/internal/core/storage"
-	"gateway-emulator/internal/core/webhook"
-	"gateway-emulator/internal/provider"
-	"gateway-emulator/internal/providers/adiq"
-	"gateway-emulator/internal/providers/cielo"
-	"gateway-emulator/internal/providers/pagbank"
-	"gateway-emulator/internal/providers/rede"
-	httptransport "gateway-emulator/internal/transport/http"
+	"github.com/whoisclebs/PaymentDouble/internal/core/chaos"
+	"github.com/whoisclebs/PaymentDouble/internal/core/domain"
+	"github.com/whoisclebs/PaymentDouble/internal/core/engine"
+	"github.com/whoisclebs/PaymentDouble/internal/core/storage"
+	"github.com/whoisclebs/PaymentDouble/internal/core/webhook"
+	"github.com/whoisclebs/PaymentDouble/internal/provider"
+	"github.com/whoisclebs/PaymentDouble/internal/providers/adiq"
+	"github.com/whoisclebs/PaymentDouble/internal/providers/cielo"
+	"github.com/whoisclebs/PaymentDouble/internal/providers/pagbank"
+	"github.com/whoisclebs/PaymentDouble/internal/providers/rede"
+	httptransport "github.com/whoisclebs/PaymentDouble/internal/transport/http"
 )
 
 type Config struct {
 	Port          int
 	Storage       string // "sqlite" (default) or "memory"
-	DSN           string // SQLite path, default "gateway_emu.db"
+	DSN           string // SQLite path, default "paymentdouble.db"
 	DocsDir       string // optional static docs dir
 	ChaosConfig   chaos.Config
 	DisableBanner bool
@@ -51,7 +51,7 @@ func New(cfg Config) (*App, error) {
 		cfg.Storage = "sqlite"
 	}
 	if strings.TrimSpace(cfg.DSN) == "" {
-		cfg.DSN = "gateway_emu.db"
+		cfg.DSN = "paymentdouble.db"
 	}
 
 	var (
