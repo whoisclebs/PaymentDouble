@@ -1,0 +1,105 @@
+provider: cielo
+api_version: v1
+
+default_decline:
+  code: "05"
+  message: "Transação recusada pelo banco emisor"
+  http_status: 400
+  provider_status: "Denied"
+  extra:
+    status_code: 3
+
+success:
+  authorized:
+    code: "00"
+    message: "Transação autorizada"
+    http_status: 201
+    provider_status: "Authorized"
+    extra:
+      status_code: 1
+  captured:
+    code: "00"
+    message: "Transação autorizada"
+    http_status: 201
+    provider_status: "Captured"
+    extra:
+      status_code: 2
+
+scenarios:
+  ScenarioTimeoutAuth:
+    code: "99"
+    message: "System error or Timeout"
+    http_status: 500
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioNotFound:
+    code: "73"
+    message: "Transação não encontrada"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioInsufficientFunds:
+    code: "51"
+    message: "Saldo insuficiente"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioExpiredCard:
+    code: "54"
+    message: "Cartão vencido"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioCommunicationError:
+    code: "99"
+    message: "Falha de comunicação"
+    http_status: 500
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioNotPermitted:
+    code: "57"
+    message: "Transação não permitida"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioInvalidMerchant:
+    code: "03"
+    message: "Estabelecimento Inválido"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioPickUpCard:
+    code: "04"
+    message: "Reter Cartão"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioDoNotHonor:
+    code: "05"
+    message: "Transação Não Autorizada"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioCancelFailed:
+    code: "12"
+    message: "Transação Inválida ou Falha"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3
+  ScenarioGenericDenied:
+    code: "05"
+    message: "Não Autorizada"
+    http_status: 400
+    provider_status: "Denied"
+    extra:
+      status_code: 3

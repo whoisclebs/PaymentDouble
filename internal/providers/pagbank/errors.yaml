@@ -1,0 +1,62 @@
+provider: pagbank
+api_version: orders-v4
+
+default_decline:
+  code: "20000"
+  message: "Transação Recusada Genericamente"
+  http_status: 400
+  provider_status: "DECLINED"
+
+success:
+  authorized:
+    code: "20000"
+    message: "Transação autorizada"
+    http_status: 201
+    provider_status: "AUTHORIZED"
+  captured:
+    code: "20000"
+    message: "Transação autorizada"
+    http_status: 201
+    provider_status: "PAID"
+
+scenarios:
+  ScenarioTimeoutAuth:
+    code: "40003"
+    message: "Sistema indisponível"
+    http_status: 503
+    provider_status: "DECLINED"
+  ScenarioCommunicationError:
+    code: "40003"
+    message: "Sistema indisponível"
+    http_status: 503
+    provider_status: "DECLINED"
+  ScenarioNotFound:
+    code: "40004"
+    message: "Transação não encontrada"
+    http_status: 404
+    provider_status: "DECLINED"
+  ScenarioInsufficientFunds:
+    code: "20001"
+    message: "Saldo insuficiente"
+    http_status: 402
+    provider_status: "DECLINED"
+  ScenarioExpiredCard:
+    code: "20003"
+    message: "Cartão expirado"
+    http_status: 402
+    provider_status: "DECLINED"
+  ScenarioNotPermitted:
+    code: "20005"
+    message: "Transação não permitida"
+    http_status: 402
+    provider_status: "DECLINED"
+  ScenarioInvalidMerchant:
+    code: "20004"
+    message: "Comerciante inválido"
+    http_status: 402
+    provider_status: "DECLINED"
+  ScenarioDoNotHonor:
+    code: "20002"
+    message: "Transação recusada"
+    http_status: 402
+    provider_status: "DECLINED"

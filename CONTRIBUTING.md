@@ -1,19 +1,31 @@
 # Contributing to PaymentDouble
 
-Start with one provider and one reproducible scenario. Check [existing issues](https://github.com/whoisclebs/PaymentDouble/issues) before opening a new one.
+Start with one provider and one reproducible scenario. Check [existing issues](https://github.com/whoisclebs/PaymentDouble/issues) and the [roadmap](docs/ROADMAP.md) before opening a PR.
 
 ## Good first contributions
 
-- Add a Cielo test comparing a BRL 10.00 approval with a BRL 10.51 decline using the README card.
-- Document a PagBank order lookup with a synthetic response and a link to the provider's API version.
-- Test whether a Rede transaction lookup reflects a preceding capture.
+- Fix `EncodeListRefunds` in `internal/providers/rede/provider.go` so `RefundResponse.Tid` returns `ExternalTID` instead of internal `PaymentID`.
+- Add Cielo capture (`PUT /1/sales/:paymentId/capture`), void (`PUT /1/sales/:paymentId/void`), or lookup by `MerchantOrderId`.
+- Add Adiq payment lookup (`GET /v1/payments/:paymentId`) to enable post-timeout reconciliation.
+- Expand `internal/providers/adiq/errors.yaml` with additional documented error codes and synthetic fixtures.
+- Implement a provider-native `WebhookFormatter` for Cielo, PagBank, or Adiq.
+
+## Adding or updating a provider
+
+1. For a new provider, scaffold the package with:
+   ```sh
+   go run ./cmd/pdgen -name <provider> -version <api-version>
+   ```
+2. Keep wire DTOs, codecs, routes, and declarative status mappings (`errors.yaml`) inside `internal/providers/<provider>`.
+3. Register `<provider>.New()` in `internal/app/app.go`.
+4. Put shared lifecycle rules and state transitions in `internal/core/engine`, and scenario/chaos logic in `internal/core/chaos` (no HTTP framework imports inside `internal/core/`).
+5. Ensure the provider implements every capability interface it declares in `Capabilities()`; the conformance test in `internal/providers/providers_test.go` verifies this automatically.
 
 ## Pull request checklist
 
-1. Include the provider, API version, endpoint and expected behavior. Cite the public contract where possible.
-2. Use synthetic data and a temporary store. Exclude credentials, customer records, local database files and compiled binaries.
-3. Keep request mapping in `internal/gateways/<provider>`. Shared scenarios belong in `internal/core/simulator`.
-4. Run `go test ./...` from the repository root. Describe the assertion that covers the change and any unverified cases.
-5. Update the README if the public behavior changes. Recount the registered routes before editing the static badges.
+1. State the provider, API version, endpoint, and expected behavior. Link public provider documentation where available.
+2. Use synthetic data and temporary storage (`MemoryStore` or `t.TempDir()` SQLite). Never commit credentials, customer records, `.db` files, or compiled binaries.
+3. Run `go vet ./...` and `go test -race ./...` from the repository root and describe what your tests assert (and any unverified cases).
+4. Update `README.md`, `docs/ROADMAP.md`, and the static route badge (`docs/assets/routes.svg`) when public routes or gaps change.
 
-See the [roadmap](docs/ROADMAP.md) for proposed work.
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the package layout and [docs/ADMIN_API.md](docs/ADMIN_API.md) for the control plane API.

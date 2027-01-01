@@ -1,0 +1,279 @@
+provider: rede
+api_version: v2
+
+default_decline:
+  code: "%02d"
+  message: "Transação Negada"
+  http_status: 400
+  provider_status: "Denied"
+
+success:
+  authorized:
+    code: "00"
+    message: "Transação autorizada com sucesso"
+    http_status: 201
+    provider_status: "Authorized"
+  captured:
+    code: "00"
+    message: "Transação autorizada com sucesso"
+    http_status: 201
+    provider_status: "Approved"
+
+scenarios:
+  ScenarioTimeoutAuth:
+    code: "56"
+    message: "Erro nos dados informados. Tente novamente."
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioNotFound:
+    code: "117"
+    message: "Transação não encontrada."
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioInsufficientFunds:
+    code: "51"
+    message: "Saldo insuficiente"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioExpiredCard:
+    code: "54"
+    message: "Cartão vencido."
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioCommunicationError:
+    code: "74"
+    message: "Falha de comunicação"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioNotPermitted:
+    code: "57"
+    message: "Transação não permitida"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioInvalidMerchant:
+    code: "03"
+    message: "Estabelecimento Inválido"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioPickUpCard:
+    code: "04"
+    message: "Reter Cartão"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioDoNotHonor:
+    code: "05"
+    message: "Transação Não Autorizada"
+    http_status: 400
+    provider_status: "Denied"
+  ScenarioCancelFailed:
+    code: "12"
+    message: "Falha ao Cancelar"
+    http_status: 400
+    provider_status: "Denied"
+
+exact_amounts:
+  53:
+    code: "53"
+    message: "Transação não permitida para o emissor. Contate a Rede."
+    http_status: 400
+    provider_status: "Denied"
+  56:
+    code: "56"
+    message: "Erro nos dados informados. Tente novamente."
+    http_status: 400
+    provider_status: "Denied"
+  57:
+    code: "57"
+    message: "Affiliation: Estabelecimento inválido."
+    http_status: 400
+    provider_status: "Denied"
+  58:
+    code: "58"
+    message: "Não autorizado. Contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  69:
+    code: "69"
+    message: "Transação não permitida para este produto ou serviço."
+    http_status: 400
+    provider_status: "Denied"
+  72:
+    code: "72"
+    message: "Contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  74:
+    code: "74"
+    message: "Falha de comunicação. Tente novamente."
+    http_status: 400
+    provider_status: "Denied"
+  79:
+    code: "79"
+    message: "Cartão vencido. Não pode ser enviada novamente. Contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  80:
+    code: "80"
+    message: "Não autorizado. Contate o emissor. (Saldo insuficiente)."
+    http_status: 400
+    provider_status: "Denied"
+  83:
+    code: "83"
+    message: "Não autorizado. Contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  84:
+    code: "84"
+    message: "Não autorizado. Não reaplicar. Contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  85:
+    code: "85"
+    message: "Por favor, contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  101:
+    code: "101"
+    message: "Não autorizado. Problemas no cartão, contate o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  102:
+    code: "102"
+    message: "Não autorizado. Verifique situação da loja com o emissor."
+    http_status: 400
+    provider_status: "Denied"
+  103:
+    code: "103"
+    message: "Não autorizado. Favor tentar novamente."
+    http_status: 400
+    provider_status: "Denied"
+  104:
+    code: "104"
+    message: "Não autorizado. Favor tentar novamente."
+    http_status: 400
+    provider_status: "Denied"
+  105:
+    code: "105"
+    message: "Não autorizado. Cartão restrito."
+    http_status: 400
+    provider_status: "Denied"
+  106:
+    code: "106"
+    message: "Erro no processamento do emissor. Favor tentar novamente."
+    http_status: 400
+    provider_status: "Denied"
+  108:
+    code: "108"
+    message: "Não autorizado. Valor não permitido para este tipo de cartão."
+    http_status: 400
+    provider_status: "Denied"
+  109:
+    code: "109"
+    message: "Não autorizado. Cartão inexistente."
+    http_status: 400
+    provider_status: "Denied"
+  110:
+    code: "110"
+    message: "Não autorizado. Tipo de transação não permitido para este cartão."
+    http_status: 400
+    provider_status: "Denied"
+  111:
+    code: "111"
+    message: "Não autorizado. Saldo insuficiente."
+    http_status: 400
+    provider_status: "Denied"
+  112:
+    code: "112"
+    message: "Não autorizado. Data de validade expirada."
+    http_status: 400
+    provider_status: "Denied"
+  113:
+    code: "113"
+    message: "Não autorizado. Identificado risco moderado pelo emissor."
+    http_status: 400
+    provider_status: "Denied"
+  114:
+    code: "114"
+    message: "Não autorizado. O cartão não pertence à rede de pagamento."
+    http_status: 400
+    provider_status: "Denied"
+  115:
+    code: "115"
+    message: "Não autorizado. Excedeu limite de transações no período."
+    http_status: 400
+    provider_status: "Denied"
+  116:
+    code: "116"
+    message: "Não autorizado. Contate o emissor do cartão."
+    http_status: 400
+    provider_status: "Denied"
+  117:
+    code: "117"
+    message: "Transação não encontrada."
+    http_status: 400
+    provider_status: "Denied"
+  118:
+    code: "118"
+    message: "Não autorizado. Cartão bloqueado."
+    http_status: 400
+    provider_status: "Denied"
+  119:
+    code: "119"
+    message: "Não autorizado. Código de segurança inválido."
+    http_status: 400
+    provider_status: "Denied"
+  121:
+    code: "121"
+    message: "Erro no processamento. Favor tentar novamente."
+    http_status: 400
+    provider_status: "Denied"
+  122:
+    code: "122"
+    message: "Transação enviada anteriormente."
+    http_status: 400
+    provider_status: "Denied"
+  123:
+    code: "123"
+    message: "Não autorizado. Portador solicitou fim das recorrências no emissor."
+    http_status: 400
+    provider_status: "Denied"
+  124:
+    code: "124"
+    message: "Não autorizado. Contate a Rede."
+    http_status: 400
+    provider_status: "Denied"
+  204:
+    code: "204"
+    message: "Portador não registrado no programa de autenticação do emissor."
+    http_status: 400
+    provider_status: "Denied"
+  373:
+    code: "373"
+    message: "Reembolso não permitido (limite excedido)."
+    http_status: 400
+    provider_status: "Denied"
+  374:
+    code: "374"
+    message: "Reembolso não permitido (Chargeback solicitado)."
+    http_status: 400
+    provider_status: "Denied"
+  899:
+    code: "899"
+    message: "Mal sucedido. Contate a Rede."
+    http_status: 400
+    provider_status: "Denied"
+  3025:
+    code: "3025"
+    message: "Deny Category 01: Cartão não deve ser usado."
+    http_status: 400
+    provider_status: "Denied"
+  3026:
+    code: "3026"
+    message: "Deny Category 02: Cartão não deve ser usado neste PV (Ponto de venda)."
+    http_status: 400
+    provider_status: "Denied"
+  3027:
+    code: "3027"
+    message: "Deny Category 03: Nenhum cartão deve ser usado neste PV."
+    http_status: 400
+    provider_status: "Denied"
